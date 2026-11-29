@@ -9,7 +9,7 @@
 <meta property="og:description" content="2 minutes, anonymous. Rank your biggest pain points.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="style.css?v=9">
+<link rel="stylesheet" href="style.css?v=10">
 </head>
 <body>
 <main class="wrap">
@@ -57,6 +57,13 @@
         <option>Education</option>
         <option>Other</option>
       </select>
+      <button class="add course-add" id="courseAddBtn" type="button"><span class="plus" aria-hidden="true">+</span> My course isn't listed</button>
+      <form class="addform course-add" id="courseForm" hidden>
+        <label class="small" for="courseInput">Type your course of study</label>
+        <input id="courseInput" maxlength="60" placeholder="e.g. Architecture" autocomplete="off" aria-describedby="courseError">
+        <p class="error" id="courseError" role="alert" hidden></p>
+        <div class="row"><button class="primary" type="submit">Add course</button><button class="ghost" type="button" id="courseCancel">Cancel</button></div>
+      </form>
     </div>
     <div class="card">
       <p class="q" id="sexLabel">What is your sex?</p>
@@ -127,6 +134,6 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script src="config.js?v=9"></script>
 <script src="filter.js?v=1"></script>
-<script src="app.js?v=23"></script>
+<script src="app.js?v=24"></script>
 </body>
 </html>

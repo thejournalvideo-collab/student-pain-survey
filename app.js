@@ -45,6 +45,27 @@
   // ---------- about you ----------
   function aboutReady() { $("aboutNext").disabled = !(state.subject && state.sex && state.tried); }
   $("subject").addEventListener("change", function () { state.subject = this.value; aboutReady(); });
+
+  // + Add your own course when it isn't in the list
+  function courseMsg(m) { var el = $("courseError"); el.textContent = m || ""; el.hidden = !m; $("courseInput").setAttribute("aria-invalid", m ? "true" : "false"); }
+  function closeCourse() { $("courseForm").hidden = true; $("courseAddBtn").hidden = false; $("courseInput").value = ""; courseMsg(""); }
+  $("courseAddBtn").addEventListener("click", function () { $("courseAddBtn").hidden = true; $("courseForm").hidden = false; $("courseInput").focus(); });
+  $("courseCancel").addEventListener("click", function () { closeCourse(); $("courseAddBtn").focus(); });
+  $("courseInput").addEventListener("input", function () { courseMsg(""); });
+  $("courseForm").addEventListener("submit", function (e) {
+    e.preventDefault(); var t = $("courseInput").value.replace(/\s+/g, " ").trim(); if (!t) return;
+    if (t.length < 2) { courseMsg("Please type the name of your course."); return; }
+    if (window.isRude && window.isRude(t)) { courseMsg("Please keep it polite. Type the name of your course."); $("courseInput").select(); return; }
+    var sel = $("subject"), match = null;
+    Array.prototype.forEach.call(sel.options, function (o) { if (o.value && o.value.toLowerCase() === t.toLowerCase()) match = o; });
+    if (!match) {
+      match = document.createElement("option"); match.value = t; match.textContent = t;
+      var other = Array.prototype.filter.call(sel.options, function (o) { return o.value === "Other"; })[0];
+      sel.insertBefore(match, other || null);
+    }
+    sel.value = match.value; state.subject = match.value; aboutReady();
+    closeCourse(); say(match.value + " chosen as your course"); sel.focus();
+  });
   // Each radiogroup (data-field="tried" / "sex") works on its own
   document.querySelectorAll("[role=radiogroup][data-field]").forEach(function (group) {
     var field = group.getAttribute("data-field"), choices = group.querySelectorAll(".choice");

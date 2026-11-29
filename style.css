@@ -66,6 +66,8 @@ form.addform { display: flex; flex-direction: column; gap: 6px; }
 form.addform input { font: inherit; color: var(--text); background: var(--canvas); border: 1px solid var(--line); border-radius: 10px; padding: 10px; min-height: 44px; width: 100%; }
 form.addform .row { display: flex; gap: 6px; }
 form.addform .row button { flex: 1; padding-inline: 8px; }
+.course-add { margin-top: 10px; }
+button.course-add { width: 100%; }
 .footer { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
 .hint { color: var(--muted); font-size: 13px; margin: 0; }
 .error { color: var(--error); font-weight: 600; margin: 0; }

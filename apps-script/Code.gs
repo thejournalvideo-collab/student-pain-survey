@@ -61,7 +61,7 @@ var LEET = { "0": "o", "1": "i", "!": "i", "|": "i", "3": "e", "4": "a", "@": "a
 function squash(s) { return s.replace(/(.)\1+/g, "$1"); }
 function normal(text) {
   var s = String(text || "").toLowerCase();
-  if (s.normalize) s = s.normalize("NFKD").replace(/[̀-ͯ]/g, "");
+  if (s.normalize) s = s.normalize("NFKD").replace(/[\u0300-\u036f]/g, "");
   s = s.replace(/[01!|34@5$789+]/g, function (c) { return LEET[c]; });
   return s.replace(/[^a-z]+/g, " ").trim();
 }
