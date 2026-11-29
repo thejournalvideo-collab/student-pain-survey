@@ -143,7 +143,7 @@
       "<br><b>Points:</b> #1 = 14, #2 = 13 … #14 = 1, not picked = 0. Pains are ranked by total points.</p>";
     h += "<h2>Pain point ranking</h2><table>" + overallHTML(list) + "</table>";
     h += "<h2>Course of study ranking</h2><p>Courses ranked by number of students who answered.</p><table>" + courseHTML(cs) + "</table>";
-    h += "<h2>Sex ranking</h2><p>Ranked by number of students who answered.</p><table>" + courseHTML(courses(all, "sex"), 0, "Sex") + "</table>";
+    h += "<h2>Sex ranking</h2><p>Ranked by number of students who answered. \"Not recorded\" = answered before 29 Nov 2026, when sex wasn't being saved.</p><table>" + courseHTML(courses(all, "sex"), 0, "Sex") + "</table>";
     var doc = "<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='utf-8'><title>Survey results</title><style>" + css + "</style></head><body>" + h + "</body></html>";
     var blob = new Blob(["﻿", doc], { type: "application/msword" });
     var link = document.createElement("a"); link.href = URL.createObjectURL(blob); link.download = "course-pain-point-ranking-" + fileStamp() + ".doc";
@@ -157,7 +157,7 @@
     slides = ["<p class='lead'>Student pain point survey</p><h1>Course of study and pain point ranking</h1><div class='big'>" + all.length + "</div><p class='lead'>students from " + cs.length + " course" + (cs.length === 1 ? "" : "s") + "</p>"];
     slides.push("<h1>Pain point ranking</h1><table class='data'>" + overallHTML(list, 10) + "</table>");
     slides.push("<h1>Course of study ranking</h1><p class='lead'>Courses ranked by number of students who answered</p><table class='data'>" + courseHTML(cs, 12) + "</table>");
-    slides.push("<h1>Sex ranking</h1><p class='lead'>Ranked by number of students who answered</p><table class='data'>" + courseHTML(courses(all, "sex"), 0, "Sex") + "</table>");
+    slides.push("<h1>Sex ranking</h1><p class='lead'>Ranked by number of students who answered. \"Not recorded\" = answered before 29 Nov 2026</p><table class='data'>" + courseHTML(courses(all, "sex"), 0, "Sex") + "</table>");
   }
   function showSlide() { $("slide").innerHTML = slides[si]; $("slideNo").textContent = (si + 1) + " / " + slides.length; $("prevS").disabled = si === 0; $("nextS").disabled = si === slides.length - 1; }
   function step(d) { si = Math.max(0, Math.min(slides.length - 1, si + d)); showSlide(); }
