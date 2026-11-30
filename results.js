@@ -55,7 +55,7 @@
   var TRIED = { "Yes": "Yes, worked on a project", "Tried and stopped": "Tried and stopped", "No": "Not yet" };
   // Merge course names typed differently ("business management" = "Business & Management").
   var courseSeen = {};
-  function courseKey(s) { return String(s).toLowerCase().replace(/&|bandb/g, " ").replace(/[^a-z0-9]+/g, " ").trim(); }
+  function courseKey(s) { return String(s).toLowerCase().replace(/&|\band\b/g, " ").replace(/[^a-z0-9]+/g, " ").trim(); }
   function courseName(s) {
     if (!s) return "Not given";
     var k = courseKey(s);
