@@ -7,7 +7,7 @@
 <title>Survey Results</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="style.css?v=20">
-<link rel="stylesheet" href="results.css?v=20">
+<link rel="stylesheet" href="results.css?v=21">
 </head>
 <body>
 <main class="wrap rwrap">
@@ -28,6 +28,7 @@
     <header class="rhead">
       <div>
         <h1>Course of study and pain point ranking</h1>
+        <p class="muted small" style="margin:0">What gets in the way when students work on real world projects and ideas outside their course.</p>
         <p class="muted small" id="status">Loading…</p>
       </div>
       <div class="actions">
@@ -57,6 +58,12 @@
       <p class="muted small" style="margin:0">From most to fewest students who answered. "Not recorded" = answered before 29 Nov 2026, when sex wasn't being saved.</p>
       <div class="scrollx"><table class="data" id="bySex"></table></div>
     </section>
+
+    <section class="card">
+      <h2>Worked on a project</h2>
+      <p class="muted small" style="margin:0">Have they tried to turn an idea into a project outside their coursework? From most to fewest students.</p>
+      <div class="scrollx"><table class="data" id="byTried"></table></div>
+    </section>
   </section>
 </main>
 
@@ -71,7 +78,7 @@
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-<script src="config.js?v=20"></script>
-<script src="results.js?v=23"></script>
+<script src="config.js?v=21"></script>
+<script src="results.js?v=24"></script>
 </body>
 </html>
